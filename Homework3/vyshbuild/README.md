@@ -44,10 +44,20 @@
 
 ## Пример запуска
 
-```bash
+``` 
 docker compose up --build -d 
+```
+
+```
 echo 'int main() { return 0; }' > test.cpp
+```
+
+```
 curl -X POST "http://localhost:8080/api/submissions?student=ivanov&assignment_id=dz1" -F "file=@test.cpp"
+```
+
+```
 curl -s http://localhost:8080/api/assignments/dz1/reports | python3 -m json.tool
 ```
+
 
