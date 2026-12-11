@@ -1,0 +1,70 @@
+
+### postman/VyshBuild.postman_collection.json
+
+```json
+{
+  "info": {
+    "name": "VyshBuild",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "submission_id", "value": "" },
+    { "key": "artifact_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Create submission",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "student", "value": "ivanov", "type": "text" },
+            { "key": "assignment_id", "value": "dz1", "type": "text" },
+            { "key": "file", "type": "file", "src": "main.cpp" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/submissions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "submissions"]
+        }
+      }
+    },
+    {
+      "name": "Assignment reports",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/assignments/dz1/reports",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "assignments", "dz1", "reports"]
+        }
+      }
+    },
+    {
+      "name": "Submission report",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/submissions/{{submission_id}}/report",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "submissions", "{{submission_id}}", "report"]
+        }
+      }
+    },
+    {
+      "name": "Artifact content",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/artifacts/{{artifact_id}}/content",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "artifacts", "{{artifact_id}}", "content"]
+        }
+      }
+    }
+  ]
+}
